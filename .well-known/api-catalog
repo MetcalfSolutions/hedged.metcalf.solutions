@@ -1,0 +1,19 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://hedged.metcalf.solutions/",
+      "describedby": [
+        {
+          "href": "https://hedged.metcalf.solutions/llms.txt",
+          "type": "text/markdown"
+        }
+      ],
+      "author": [
+        {
+          "href": "https://jamie.metcalf.solutions/",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}
