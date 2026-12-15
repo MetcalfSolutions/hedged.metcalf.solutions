@@ -15,6 +15,6 @@ window.HEDGED_SITE_CONFIG = {
   blurbParagraphs: [],
   // Approved ARC signup page URL (falls back to mailto:jamie@metcalf.solutions if empty)
   arcPageUrl: '',
-  // MailerLite form action URL (falls back to mailto:jamie@metcalf.solutions if empty)
-  mailerLiteActionUrl: ''
+  // MailerLite Hedged Book 2 Waitlist form (Account 2867876, Form 206879483607648013)
+  mailerLiteActionUrl: 'https://assets.mailerlite.com/jsonp/2867876/forms/206879483607648013/subscribe'
 };
