@@ -845,6 +845,31 @@ dl.glossary dd {
   min-height: 20px;
 }
 
+.recaptcha-wrap {
+  margin: 14px 0 16px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.email-reveal-inline {
+  background: none;
+  border: 0;
+  border-bottom: 1px dashed var(--glint);
+  color: var(--glint);
+  font-family: inherit;
+  font-size: inherit;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+footer .email-reveal-inline {
+  color: #B9C8D0;
+}
+
+.email-reveal-inline:hover {
+  color: var(--shimmer-butter);
+}
+
 /* Reading Room (read.html) & Book Club (book-club.html) */
 .subpage-hero {
   padding: clamp(48px, 6vw, 76px) 0;

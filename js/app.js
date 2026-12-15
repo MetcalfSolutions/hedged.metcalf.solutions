@@ -1,6 +1,17 @@
 (function () {
   var cfg = window.HEDGED_SITE_CONFIG || {};
 
+  function getContactEmail() {
+    if (Array.isArray(cfg.contactParts) && cfg.contactParts.length === 2) {
+      try {
+        return atob(cfg.contactParts[0]) + '@' + atob(cfg.contactParts[1]);
+      } catch (e) {
+        return '';
+      }
+    }
+    return '';
+  }
+
   // 1. Seeded amber fireflies & star glints
   var seed = 7;
   function rand() {
@@ -52,7 +63,34 @@
     });
   }
 
-  // 3. Pre-launch vs Live launch Hero CTAs
+  // 3. Click-to-reveal email obfuscation
+  document.querySelectorAll('[data-email-reveal]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var addr = getContactEmail();
+      if (!addr) return;
+      var a = document.createElement('a');
+      a.href = 'mailto:' + addr;
+      a.textContent = addr;
+      if (btn.dataset.emailClass) {
+        a.className = btn.dataset.emailClass;
+      }
+      btn.replaceWith(a);
+      a.focus();
+    });
+  });
+
+  // Click-to-email action buttons (no plaintext email in HTML)
+  document.querySelectorAll('[data-email-action]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var addr = getContactEmail();
+      if (!addr) return;
+      var subj = btn.dataset.emailSubject ? '?subject=' + encodeURIComponent(btn.dataset.emailSubject) : '';
+      window.location.href = 'mailto:' + addr + subj;
+    });
+  });
+
+  // 4. Pre-launch vs Live launch Hero CTAs
   var heroCtas = document.getElementById('hero-ctas');
   if (heroCtas && cfg.launch) {
     var pbLive = cfg.launch.paperbackLive && cfg.launch.paperbackUrl;
@@ -85,7 +123,7 @@
     }
   }
 
-  // 4. Verbatim KDP blurb injection when configured
+  // 5. Verbatim KDP blurb injection when configured
   var blurbEl = document.getElementById('kdp-blurb');
   if (blurbEl && Array.isArray(cfg.blurbParagraphs) && cfg.blurbParagraphs.length > 0) {
     blurbEl.className = 'blurb-body';
@@ -97,7 +135,7 @@
     });
   }
 
-  // 5. ARC button link (config URL or mailto fallback)
+  // 6. ARC button link (config URL or obfuscated email action)
   var arcBtn = document.getElementById('arc-btn');
   if (arcBtn) {
     if (cfg.arcPageUrl) {
@@ -105,12 +143,16 @@
       arcBtn.target = '_blank';
       arcBtn.rel = 'noopener noreferrer';
     } else {
-      var email = cfg.contactEmail || 'jamie@metcalf.solutions';
-      arcBtn.href = 'mailto:' + email + '?subject=' + encodeURIComponent('ARC Request: Hedged by Jamie Lynn Metcalf');
+      arcBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var addr = getContactEmail();
+        if (!addr) return;
+        window.location.href = 'mailto:' + addr + '?subject=' + encodeURIComponent('ARC Request: Hedged by Jamie Lynn Metcalf');
+      });
     }
   }
 
-  // 6. Map Lightbox
+  // 7. Map Lightbox
   var mapOpen = document.getElementById('map-open');
   var mapOpenBtn = document.getElementById('map-open-btn');
   var lightbox = document.getElementById('map-lightbox');
@@ -139,7 +181,7 @@
     });
   }
 
-  // 7. Print Recipe button
+  // 8. Print Recipe button
   var printBtn = document.getElementById('print-stew');
   if (printBtn) {
     printBtn.addEventListener('click', function () {
@@ -147,7 +189,7 @@
     });
   }
 
-  // 8. Reading Room font-size controls (read.html)
+  // 9. Reading Room font-size controls (read.html)
   var chapterBox = document.getElementById('chapter-text');
   if (chapterBox) {
     var size = 21;
@@ -163,42 +205,81 @@
     });
   }
 
-  // 9. Waitlist Form (MailerLite or mailto fallback)
+  // 10. MailerLite Waitlist Form with real CORS JSON parsing & reCAPTCHA validation
   var form = document.getElementById('waitlist-form');
   if (form) {
     var emailInput = document.getElementById('waitlist-email');
     var emailErr = document.getElementById('waitlist-email-error');
     var statusEl = document.getElementById('waitlist-status');
+    var submitBtn = form.querySelector('button[type="submit"]');
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       emailErr.textContent = '';
       statusEl.textContent = '';
+
       var email = (emailInput.value || '').trim();
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         emailErr.textContent = 'Please enter a valid email address.';
         emailInput.focus();
         return;
       }
+
       if (cfg.mailerLiteActionUrl) {
+        if (window.grecaptcha && typeof window.grecaptcha.getResponse === 'function') {
+          var token = window.grecaptcha.getResponse();
+          if (!token) {
+            statusEl.textContent = 'Please check the verification box above before joining.';
+            return;
+          }
+        }
+
         var data = new FormData(form);
         data.append('ml-submit', '1');
         data.append('anticsrf', 'true');
+        if (submitBtn) submitBtn.disabled = true;
         statusEl.textContent = 'Sending...';
-        fetch(cfg.mailerLiteActionUrl, { method: 'POST', body: data, mode: 'no-cors' })
-          .then(function () {
-            form.reset();
-            statusEl.textContent = 'Almost there. Check your inbox and click the confirmation link to join the list.';
+
+        fetch(cfg.mailerLiteActionUrl, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        })
+          .then(function (res) { return res.json(); })
+          .then(function (json) {
+            if (json && json.success) {
+              form.reset();
+              if (window.grecaptcha && typeof window.grecaptcha.reset === 'function') {
+                window.grecaptcha.reset();
+              }
+              statusEl.textContent = 'Almost there. Check your inbox and click the confirmation link to join the list.';
+            } else {
+              var msg = (json && json.message) || '';
+              if (!msg && json && json.errors && json.errors.fields && json.errors.fields.email) {
+                msg = json.errors.fields.email[0];
+              }
+              if (window.grecaptcha && typeof window.grecaptcha.reset === 'function') {
+                window.grecaptcha.reset();
+              }
+              statusEl.textContent = msg || 'Unable to complete signup right now. Please use the Contact link below.';
+            }
           })
           .catch(function () {
-            statusEl.textContent = 'Something went wrong. Please email ' + (cfg.contactEmail || 'jamie@metcalf.solutions') + ' and I will add you.';
+            statusEl.textContent = 'Something went wrong. Please use the Contact link below and I will add you.';
+          })
+          .finally(function () {
+            if (submitBtn) submitBtn.disabled = false;
           });
         return;
       }
-      var target = cfg.contactEmail || 'jamie@metcalf.solutions';
-      window.location.href = 'mailto:' + target +
-        '?subject=' + encodeURIComponent('Hedged Launch & Book 2 Waitlist') +
-        '&body=' + encodeURIComponent('Hi Jamie,\n\nPlease add ' + email + ' to the Hedged launch-day note and Book 2 waitlist.\n');
-      statusEl.textContent = 'Opening your email app to send your waitlist note to ' + target + '.';
+
+      var target = getContactEmail();
+      if (target) {
+        window.location.href = 'mailto:' + target +
+          '?subject=' + encodeURIComponent('Hedged Launch & Book 2 Waitlist') +
+          '&body=' + encodeURIComponent('Hi Jamie,\n\nPlease add ' + email + ' to the Hedged launch-day note and Book 2 waitlist.\n');
+        statusEl.textContent = 'Opening your email app to send your waitlist note.';
+      }
     });
   }
 })();

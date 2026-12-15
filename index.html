@@ -316,7 +316,7 @@
           <h2 class="sh" id="cta-heading" style="font-size:clamp(30px,3.6vw,40px);">Advance reader copies</h2>
           <p class="mute">Advance copies for the launch window. Honest reviews on Amazon and Goodreads are always welcome.</p>
           <div class="btn-row" style="margin-top:20px;">
-            <a class="btn o" id="arc-btn" href="mailto:jamie@metcalf.solutions">Request an ARC</a>
+            <a class="btn o" id="arc-btn" href="#cta">Request an ARC</a>
             <a class="btn o" href="book-club.html">Book Club Guide</a>
           </div>
         </div>
@@ -329,6 +329,9 @@
               <label class="field-label" for="waitlist-email">Email address</label>
               <input class="field-input" id="waitlist-email" name="fields[email]" type="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="waitlist-email-error">
               <div class="field-error" id="waitlist-email-error" role="alert"></div>
+            </div>
+            <div class="recaptcha-wrap">
+              <div class="g-recaptcha" data-sitekey="6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD" data-theme="dark"></div>
             </div>
             <button class="btn" type="submit">Join the Waitlist</button>
             <div class="form-status" id="waitlist-status" aria-live="polite"></div>
@@ -350,11 +353,12 @@
         <a href="https://jamie.metcalf.solutions">jamie.metcalf.solutions</a>
         <a href="read.html">Read Chapter 1</a>
         <a href="book-club.html">Book Club</a>
-        <a href="mailto:jamie@metcalf.solutions">jamie@metcalf.solutions</a>
+        <button class="email-reveal-inline" type="button" data-email-reveal>Click to reveal email</button>
       </div>
     </div>
   </footer>
 
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
   <script src="js/site-config.js"></script>
   <script src="js/app.js"></script>
 </body>
