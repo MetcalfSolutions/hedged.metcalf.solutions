@@ -135,21 +135,12 @@
     });
   }
 
-  // 6. ARC button link (config URL or obfuscated email action)
+  // 6. ARC button link (opens external ARC form in a new tab; never triggers email)
   var arcBtn = document.getElementById('arc-btn');
-  if (arcBtn) {
-    if (cfg.arcPageUrl) {
-      arcBtn.href = cfg.arcPageUrl;
-      arcBtn.target = '_blank';
-      arcBtn.rel = 'noopener noreferrer';
-    } else {
-      arcBtn.addEventListener('click', function (e) {
-        e.preventDefault();
-        var addr = getContactEmail();
-        if (!addr) return;
-        window.location.href = 'mailto:' + addr + '?subject=' + encodeURIComponent('ARC Request: Hedged by Jamie Lynn Metcalf');
-      });
-    }
+  if (arcBtn && cfg.arcPageUrl) {
+    arcBtn.href = cfg.arcPageUrl;
+    arcBtn.target = '_blank';
+    arcBtn.rel = 'noopener noreferrer';
   }
 
   // 7. Map Lightbox
