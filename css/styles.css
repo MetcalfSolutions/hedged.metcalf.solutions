@@ -515,6 +515,21 @@ section.page-sec.no-divider::after {
   padding: 4px 0 4px 20px;
 }
 
+.launch-chatter-callout {
+  margin-top: 24px;
+  padding: 16px 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--copper);
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--mute);
+}
+
+.launch-chatter-callout a {
+  font-weight: 600;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -571,23 +586,109 @@ section.page-sec.no-divider::after {
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.42);
 }
 
-.map-trigger {
-  display: block;
+.map-stage {
+  position: relative;
   width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: zoom-in;
   overflow: hidden;
+  background: #232530;
 }
 
 .map-img {
   width: 100%;
-  transition: transform 0.35s ease;
+  display: block;
 }
 
-.map-trigger:hover .map-img {
-  transform: scale(1.02);
+.map-veils {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.veil-region {
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.85s ease;
+}
+
+.veil-region.is-lifted {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.veil-badge rect {
+  fill: rgba(24, 26, 36, 0.82);
+  stroke: rgba(196, 194, 218, 0.48);
+  stroke-width: 1.25;
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.veil-region:hover .veil-badge rect,
+.veil-region:focus-visible .veil-badge rect {
+  fill: rgba(34, 36, 52, 0.94);
+  stroke: var(--glint);
+}
+
+.veil-title {
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  fill: #E6E4F0;
+  text-anchor: middle;
+}
+
+.veil-sub {
+  font-family: 'Barlow', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  fill: #B8B6CA;
+  text-anchor: middle;
+}
+
+.map-controls {
+  padding-top: 14px;
+}
+
+.veil-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.veil-btn {
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 9px 14px;
+  min-height: 40px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  color: var(--mute);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.veil-btn:hover {
+  border-color: var(--glint);
+  color: var(--ink);
+}
+
+.veil-btn[aria-pressed="true"],
+.veil-btn.is-active {
+  background: rgba(169, 79, 37, 0.22);
+  border-color: var(--copper);
+  color: var(--ink);
+}
+
+.veil-btn-all {
+  margin-left: auto;
 }
 
 .map-bar {
@@ -596,12 +697,19 @@ section.page-sec.no-divider::after {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  padding-top: 14px;
+  padding-top: 12px;
   font-family: 'Barlow', sans-serif;
   font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+}
+
+.map-disclaimer strong {
+  color: var(--lab);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--mute);
+  font-size: 12px;
+  margin-right: 4px;
 }
 
 /* Map Lightbox */
@@ -626,11 +734,20 @@ section.page-sec.no-divider::after {
   margin-bottom: 12px;
 }
 
-.lightbox-img {
+.lightbox-stage {
+  position: relative;
   max-width: 96vw;
   max-height: 82vh;
-  object-fit: contain;
+  aspect-ratio: 16 / 9;
   border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.lightbox-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 /* Folklore Glossary */

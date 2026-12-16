@@ -135,6 +135,12 @@
     });
   }
 
+  // 5b. Launch-week "The Chatter Is Real" callout (stays hidden until launch week)
+  var chatterCallout = document.getElementById('launch-chatter-callout');
+  if (chatterCallout && cfg.launch && (cfg.launch.launchWeekCallout || cfg.launch.paperbackLive)) {
+    chatterCallout.hidden = false;
+  }
+
   // 6. ARC button link (opens external ARC form in a new tab; never triggers email)
   var arcBtn = document.getElementById('arc-btn');
   if (arcBtn && cfg.arcPageUrl) {
@@ -143,13 +149,109 @@
     arcBtn.rel = 'noopener noreferrer';
   }
 
-  // 7. Map Lightbox
-  var mapOpen = document.getElementById('map-open');
+  // 7. Interactive Alchemical Fog-Veil Map & Synchronized Lightbox
+  var mapRoot = document.getElementById('interactive-map');
   var mapOpenBtn = document.getElementById('map-open-btn');
   var lightbox = document.getElementById('map-lightbox');
+  var lightboxStage = document.getElementById('lightbox-stage');
   var lightboxClose = document.getElementById('lightbox-close');
+
+  var veilState = { west: false, gorge: false, east: false };
+
+  function syncVeils() {
+    if (!mapRoot) return;
+    Object.keys(veilState).forEach(function (key) {
+      var lifted = !!veilState[key];
+      document.querySelectorAll('.veil-region[data-veil="' + key + '"]').forEach(function (el) {
+        el.classList.toggle('is-lifted', lifted);
+        el.setAttribute('aria-hidden', String(lifted));
+      });
+      var btn = mapRoot.querySelector('[data-veil-toggle="' + key + '"]');
+      if (btn) btn.setAttribute('aria-pressed', String(lifted));
+    });
+    var resetBtn = mapRoot.querySelector('[data-veil-action="reset"]');
+    var allBtn = mapRoot.querySelector('[data-veil-action="all"]');
+    var allLifted = veilState.west && veilState.gorge && veilState.east;
+    var noneLifted = !veilState.west && !veilState.gorge && !veilState.east;
+    if (resetBtn) resetBtn.classList.toggle('is-active', noneLifted);
+    if (allBtn) allBtn.classList.toggle('is-active', allLifted);
+  }
+
+  function bindVeilRegions(container) {
+    if (!container) return;
+    container.querySelectorAll('.veil-region').forEach(function (region) {
+      function lift() {
+        var key = region.getAttribute('data-veil');
+        if (key && key in veilState) {
+          veilState[key] = true;
+          syncVeils();
+        }
+      }
+      region.addEventListener('click', lift);
+      region.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          lift();
+        }
+      });
+    });
+  }
+
+  if (mapRoot) {
+    bindVeilRegions(mapRoot);
+    mapRoot.querySelectorAll('[data-veil-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-veil-toggle');
+        if (key && key in veilState) {
+          veilState[key] = !veilState[key];
+          syncVeils();
+        }
+      });
+    });
+    var resetBtn = mapRoot.querySelector('[data-veil-action="reset"]');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        veilState.west = false;
+        veilState.gorge = false;
+        veilState.east = false;
+        syncVeils();
+      });
+    }
+    var allBtn = mapRoot.querySelector('[data-veil-action="all"]');
+    if (allBtn) {
+      allBtn.addEventListener('click', function () {
+        veilState.west = true;
+        veilState.gorge = true;
+        veilState.east = true;
+        syncVeils();
+      });
+    }
+    syncVeils();
+  }
+
   function openMap() {
     if (!lightbox) return;
+    if (lightboxStage && mapRoot && !lightboxStage.querySelector('.map-veils')) {
+      var svgSrc = mapRoot.querySelector('.map-veils');
+      if (svgSrc) {
+        var clone = svgSrc.cloneNode(true);
+        // Avoid duplicate SVG filter/gradient IDs inside the DOM
+        clone.querySelectorAll('[id]').forEach(function (node) {
+          var oldId = node.id;
+          var newId = oldId + '-lb';
+          node.id = newId;
+          clone.querySelectorAll('[filter="url(#' + oldId + ')"]').forEach(function (el) {
+            el.setAttribute('filter', 'url(#' + newId + ')');
+          });
+          clone.querySelectorAll('[fill="url(#' + oldId + ')"]').forEach(function (el) {
+            el.setAttribute('fill', 'url(#' + newId + ')');
+          });
+        });
+        lightboxStage.appendChild(clone);
+        bindVeilRegions(clone);
+      }
+    }
+    syncVeils();
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
     if (lightboxClose) lightboxClose.focus();
@@ -158,9 +260,8 @@
     if (!lightbox) return;
     lightbox.hidden = true;
     document.body.style.overflow = '';
-    if (mapOpen) mapOpen.focus();
+    if (mapOpenBtn) mapOpenBtn.focus();
   }
-  if (mapOpen) mapOpen.addEventListener('click', openMap);
   if (mapOpenBtn) mapOpenBtn.addEventListener('click', openMap);
   if (lightboxClose) lightboxClose.addEventListener('click', closeMap);
   if (lightbox) {

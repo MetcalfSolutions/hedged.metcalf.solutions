@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/styles.css?v=20261214d">
+  <link rel="stylesheet" href="css/styles.css?v=20261216a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -110,6 +110,9 @@
             <p class="mute">The official book description will appear here verbatim from Amazon at launch. Until then, step straight into November dusk at Broomsticks on Main and read the opening chapter.</p>
             <p><a class="btn sm o" href="read.html">Open Chapter 1: Vanished</a></p>
           </div>
+          <p class="launch-chatter-callout" id="launch-chatter-callout" hidden>
+            Curious which parts of <em>Hedged</em> really happened? <a href="https://jamie.metcalf.solutions/#chatter">Read the true story behind the washboard curve on my About Me page &rarr;</a>
+          </p>
         </div>
         <div>
           <div class="lab">Good to know</div>
@@ -142,14 +145,93 @@
       <div class="wrap">
         <div class="lab">Explore</div>
         <h2 class="sh" id="map-heading">The map of Eanesbrook</h2>
-        <p class="sec-intro">Place names come straight from the valley, spoiler-free, with river fog veiling the east.</p>
-        <div class="map-frame">
-          <button class="map-trigger" id="map-open" type="button" aria-label="Open full-size Map of Eanesbrook">
-            <img class="map-img" src="assets/eanesbrook-map.jpg" width="1344" height="756" loading="lazy" alt="Illustrated antique parchment map of Eanesbrook, Arkansas showing the Eanes River, Broomsticks on Main, Town Square, Bluff Street Bridge, Windman Creek, Shoals Bridge, Walters' Ridge, Ruby's Hollow, Cripple Creek, Sugarloaf Mountain, and Bryant Pass, with fog veiling the eastern side">
-          </button>
-          <div class="map-bar">
-            <span>Eanesbrook Valley &middot; Fog hides the east</span>
-            <button class="btn sm o" id="map-open-btn" type="button">Inspect Full Map</button>
+        <p class="sec-intro">Explore the valley as you read. Eanesbrook begins veiled in alchemical mist to match the opening chapters&mdash;click any shrouded region on the map or use the chapter milestones below to lift the veil.</p>
+        <div class="map-frame" id="interactive-map">
+          <div class="map-stage">
+            <img class="map-img" src="assets/eanesbrook-map.jpg?v=20261216a" width="1344" height="756" loading="lazy" alt="Illustrated antique parchment map of the Ozark valley of Eanesbrook, Arkansas showing Broomsticks on Main, Eanesbrook Shoals, Town Square, Bluff Street Bridge, Walters' Point, Windman Creek, and veiled western and eastern regions">
+            <svg class="map-veils" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid slice" aria-label="Interactive alchemical fog veils over Eanesbrook">
+              <defs>
+                <filter id="alchemical-mist" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" seed="11" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="34" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+                  <feGaussianBlur in="displaced" stdDeviation="16"/>
+                </filter>
+                <radialGradient id="mist-west" cx="50%" cy="50%" r="54%">
+                  <stop offset="0%" stop-color="#353646" stop-opacity="0.97"/>
+                  <stop offset="55%" stop-color="#48495c" stop-opacity="0.93"/>
+                  <stop offset="84%" stop-color="#605e73" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="#605e73" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="mist-gorge" cx="46%" cy="52%" r="55%">
+                  <stop offset="0%" stop-color="#2f3140" stop-opacity="0.98"/>
+                  <stop offset="58%" stop-color="#444558" stop-opacity="0.94"/>
+                  <stop offset="85%" stop-color="#5d5b70" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="#5d5b70" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="mist-east" cx="54%" cy="46%" r="54%">
+                  <stop offset="0%" stop-color="#2d2e3d" stop-opacity="0.98"/>
+                  <stop offset="58%" stop-color="#434457" stop-opacity="0.94"/>
+                  <stop offset="85%" stop-color="#5d5c70" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="#5d5c70" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- West Veil: Across Shoals Bridge (Ch. 7–15) -->
+              <g class="veil-region" data-veil="west" role="button" tabindex="0" aria-label="Lift West Veil: Across Shoals Bridge (Chapters 7 to 15)">
+                <g filter="url(#alchemical-mist)">
+                  <ellipse cx="420" cy="485" rx="185" ry="180" fill="url(#mist-west)"/>
+                  <ellipse cx="330" cy="360" rx="150" ry="115" fill="url(#mist-west)"/>
+                  <ellipse cx="475" cy="595" rx="135" ry="110" fill="url(#mist-west)"/>
+                </g>
+                <g class="veil-badge" transform="translate(390, 470)">
+                  <rect x="-92" y="-24" width="184" height="48" rx="3"/>
+                  <text y="-3" class="veil-title">VEILED &middot; WEST</text>
+                  <text y="14" class="veil-sub">Ch. 7&ndash;15 &middot; Click to lift</text>
+                </g>
+              </g>
+
+              <!-- Gorge Veil: Deep Gorge, Quarry & Bryant Pass (Ch. 16–27) -->
+              <g class="veil-region" data-veil="gorge" role="button" tabindex="0" aria-label="Lift Gorge Veil: Deep Gorge and Quarry (Chapters 16 to 27)">
+                <g filter="url(#alchemical-mist)">
+                  <ellipse cx="170" cy="510" rx="180" ry="210" fill="url(#mist-gorge)"/>
+                  <ellipse cx="145" cy="285" rx="150" ry="130" fill="url(#mist-gorge)"/>
+                  <ellipse cx="290" cy="645" rx="145" ry="105" fill="url(#mist-gorge)"/>
+                </g>
+                <g class="veil-badge" transform="translate(175, 490)">
+                  <rect x="-96" y="-24" width="192" height="48" rx="3"/>
+                  <text y="-3" class="veil-title">VEILED &middot; DEEP GORGE</text>
+                  <text y="14" class="veil-sub">Ch. 16&ndash;27 &middot; Click to lift</text>
+                </g>
+              </g>
+
+              <!-- East Veil: Eastern Ridge & Lockwood Manor (Ch. 28+) -->
+              <g class="veil-region" data-veil="east" role="button" tabindex="0" aria-label="Lift East Veil: The Eastern Ridge (Chapters 28 and beyond)">
+                <g filter="url(#alchemical-mist)">
+                  <ellipse cx="1095" cy="285" rx="225" ry="175" fill="url(#mist-east)"/>
+                  <ellipse cx="975" cy="365" rx="135" ry="105" fill="url(#mist-east)"/>
+                  <ellipse cx="1175" cy="375" rx="150" ry="110" fill="url(#mist-east)"/>
+                </g>
+                <g class="veil-badge" transform="translate(1075, 290)">
+                  <rect x="-96" y="-24" width="192" height="48" rx="3"/>
+                  <text y="-3" class="veil-title">VEILED &middot; EAST RIDGE</text>
+                  <text y="14" class="veil-sub">Ch. 28+ &middot; Click to lift</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="map-controls" aria-label="Map veil controls">
+            <div class="veil-btn-row">
+              <button class="veil-btn" type="button" data-veil-action="reset">Ch. 1&ndash;6 (Spoiler-Free)</button>
+              <button class="veil-btn" type="button" data-veil-toggle="west" aria-pressed="false">West Veil &middot; Ch. 7&ndash;15</button>
+              <button class="veil-btn" type="button" data-veil-toggle="gorge" aria-pressed="false">Gorge Veil &middot; Ch. 16&ndash;27</button>
+              <button class="veil-btn" type="button" data-veil-toggle="east" aria-pressed="false">East Veil &middot; Ch. 28+</button>
+              <button class="veil-btn veil-btn-all" type="button" data-veil-action="all">Reveal Full Map</button>
+            </div>
+            <div class="map-bar">
+              <span class="map-disclaimer"><strong>Spoiler notice:</strong> Lifting the alchemical fog reveals locations discovered later in <em>Hedged</em>.</span>
+              <button class="btn sm o" id="map-open-btn" type="button">Inspect Full Map</button>
+            </div>
           </div>
         </div>
       </div>
@@ -200,7 +282,7 @@
         <div class="char-grid">
           <article class="char-card">
             <div class="char-media">
-              <img src="assets/characters/nikki.jpg" width="760" height="1013" loading="lazy" alt="Painterly portrait of Nikki Dawson in a charcoal knit cap and autumn jacket outside Broomsticks on Main">
+              <img src="assets/characters/nikki.jpg?v=20261216a" width="760" height="1013" loading="lazy" alt="Painterly portrait of Nikki Dawson in a brown knit cap, charcoal wool coat over earthy plaid flannel and rust cotton shirt, smiling warmly on the elevated screened back porch of Broomsticks on Main overlooking the Eanes River">
             </div>
             <div class="char-body">
               <h3>Nikki</h3>
@@ -210,7 +292,7 @@
 
           <article class="char-card">
             <div class="char-media">
-              <img src="assets/characters/danny.jpg" width="760" height="1013" loading="lazy" alt="Painterly portrait of Danny Clayton wearing glasses and a plaid flannel shirt in warm autumn twilight">
+              <img src="assets/characters/danny.jpg?v=20261216a" width="760" height="1013" loading="lazy" alt="Painterly portrait of Danny Clayton wearing glasses, a plaid flannel shirt over a charcoal t-shirt on the elevated screened back porch of Broomsticks on Main overlooking the misty Eanes River">
             </div>
             <div class="char-body">
               <h3>Danny</h3>
@@ -220,7 +302,7 @@
 
           <article class="char-card">
             <div class="char-media">
-              <img src="assets/characters/finn.jpg" width="760" height="1013" loading="lazy" alt="Painterly portrait of Finnian Callahan standing by the warm stone hearth at Broomsticks on Main">
+              <img src="assets/characters/finn.jpg?v=20261216a" width="760" height="1013" loading="lazy" alt="Painterly portrait of Finnian Callahan with salt-and-pepper hair and beard standing by the warm stone hearth at Broomsticks on Main">
             </div>
             <div class="char-body">
               <h3>Finn</h3>
@@ -230,7 +312,7 @@
 
           <article class="char-card">
             <div class="char-media">
-              <img src="assets/characters/mikey.jpg" width="760" height="1013" loading="lazy" alt="Painterly portrait of Mikey, a large dark-coffee and cream shepherd-husky mix sitting beside a brass porch lantern">
+              <img src="assets/characters/mikey.jpg?v=20261216a" width="760" height="1013" loading="lazy" alt="Painterly portrait of Mikey, a large dark-coffee and cream shepherd-husky mix with warm amber eyes sitting beside a brass porch lantern on the elevated screened back porch">
             </div>
             <div class="char-body">
               <h3>Mikey</h3>
@@ -240,7 +322,7 @@
 
           <article class="char-card">
             <div class="char-media">
-              <img src="assets/characters/kate.jpg" width="760" height="1013" loading="lazy" alt="Painterly portrait of Kate Dawson in a deep-teal and copper autumn sweater surrounded by river mist">
+              <img src="assets/characters/kate.jpg?v=20261216a" width="760" height="1013" loading="lazy" alt="Painterly portrait of Kate Dawson with light brown wavy hair, a subtle pointed ear, and a fleece-lined dark canvas jacket over a teal cotton shirt on the elevated screened back porch">
             </div>
             <div class="char-body">
               <h3>Kate</h3>
@@ -250,7 +332,7 @@
 
           <article class="char-card">
             <div class="char-media">
-              <img src="assets/characters/isbelle.jpg" width="760" height="1013" loading="lazy" alt="Painterly portrait of Isbelle wearing a burgundy and amber knit shawl beside a warm porch doorway">
+              <img src="assets/characters/isbelle.jpg?v=20261216a" width="760" height="1013" loading="lazy" alt="Painterly portrait of Isbelle with gray-streaked chestnut hair, bright green eyes, and a burgundy and amber knit shawl over a khaki canvas coat on her concrete front landing beside glowing holly hedges">
             </div>
             <div class="char-body">
               <h3>Isbelle</h3>
@@ -346,7 +428,9 @@
 
   <div class="lightbox" id="map-lightbox" role="dialog" aria-modal="true" aria-label="Full-size Map of Eanesbrook" hidden>
     <button class="btn sm o lightbox-close" id="lightbox-close" type="button">Close Map (Esc)</button>
-    <img class="lightbox-img" src="assets/eanesbrook-map.jpg" width="1344" height="756" alt="Full-size illustrated antique parchment map of Eanesbrook, Arkansas with fog veiling the east">
+    <div class="lightbox-stage" id="lightbox-stage">
+      <img class="lightbox-img" src="assets/eanesbrook-map.jpg?v=20261216a" width="1344" height="756" alt="Full-size illustrated antique parchment map of Eanesbrook, Arkansas">
+    </div>
   </div>
 
   <footer class="site-footer">
@@ -362,7 +446,7 @@
   </footer>
 
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-  <script src="js/site-config.js?v=20261214c"></script>
-  <script src="js/app.js?v=20261214c"></script>
+  <script src="js/site-config.js?v=20261216a"></script>
+  <script src="js/app.js?v=20261216a"></script>
 </body>
 </html>

@@ -10,7 +10,9 @@ window.HEDGED_SITE_CONFIG = {
     paperbackLive: false,
     paperbackUrl: '',
     kindleLive: false,
-    kindleUrl: ''
+    kindleUrl: '',
+    // Flip to true during launch week (or automatically activates when paperbackLive is true)
+    launchWeekCallout: false
   },
   // Paste verbatim KDP blurb paragraphs here as strings when ready
   blurbParagraphs: [],
