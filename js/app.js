@@ -117,7 +117,7 @@
       }
       var aRead = document.createElement('a');
       aRead.className = 'btn o';
-      aRead.href = 'read.html';
+      aRead.href = '/read';
       aRead.textContent = 'Read Chapter 1';
       heroCtas.appendChild(aRead);
     }

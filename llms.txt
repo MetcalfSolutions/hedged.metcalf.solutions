@@ -11,8 +11,8 @@ Official book website for *Hedged: Where Magic Runs Deeper Than the River* by Ja
 
 ## Pages
 - Home (Map of Eanesbrook, Folklore Glossary, Characters, Finn's Haven Town Stew): https://hedged.metcalf.solutions/
-- Free Sample (Chapter 1: Vanished): https://hedged.metcalf.solutions/read.html
-- Book Club Discussion Guide: https://hedged.metcalf.solutions/book-club.html
+- Free Sample (Chapter 1: Vanished): https://hedged.metcalf.solutions/read
+- Book Club Discussion Guide: https://hedged.metcalf.solutions/book-club
 
 ## Contact
 - Contact page: https://jamie.metcalf.solutions/#contact
