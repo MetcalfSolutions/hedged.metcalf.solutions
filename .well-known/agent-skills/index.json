@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "hedged-book-guide",
+      "type": "skill-md",
+      "description": "Retrieve official book details, verbatim synopsis, Chapter 1 sample, spoiler-safe book club guide, folklore glossary, character bios, and Finn's Haven Town Stew recipe for Hedged.",
+      "url": "https://hedged.metcalf.solutions/.well-known/agent-skills/hedged-book-guide/SKILL.md",
+      "digest": "sha256:5a59be08364df3ef12431c989df6bee237c0ce9792e76550d5e7773f2cd58801"
+    }
+  ]
+}
